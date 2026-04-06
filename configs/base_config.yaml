@@ -1,0 +1,40 @@
+model:
+  n_layers: 24
+  hidden_dim: 2048
+  n_heads: 16
+  ffn_dim: 5632          # ~2.75x hidden_dim (SwiGLU)
+  max_seq_len: 2048
+  activation: swiglu
+  norm: rmsnorm
+  rope: true
+  tie_embeddings: false   # input/output embeddings 不共享，方便独立分析参数量
+
+training:
+  optimizer: adamw
+  lr: 3.0e-4
+  min_lr: 3.0e-5
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  warmup_steps: 2000
+  lr_schedule: cosine
+  precision: bf16
+
+  micro_batch_size: 8     # 每个 micro step 的 batch size (sequences)
+  grad_accum_steps: 32    # 有效 batch = 8 * 32 * 2048 = 524288 tokens
+  
+  target_bytes: 50_000_000_000  # 50B bytes
+  
+  log_interval: 100
+  save_interval: 2000
+  eval_interval: 500
+
+data:
+  seq_len: 2048
+  val_ratio: 0.001        # validation 占比
+
+phase0:
+  tokenizer_corpus_bytes: 1_000_000_000   # 1GB for tokenizer training
+  compression_test_bytes: 100_000_000     # 100MB for compression test
+  v_candidates: [8192, 16384, 24576, 32768, 49152, 65536, 98304, 131072, 196608, 262144]

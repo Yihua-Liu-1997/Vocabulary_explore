@@ -1,0 +1,16 @@
+# Phase 0 (no GPU needed)
+tokenizers>=0.15
+datasets
+numpy
+scipy
+matplotlib
+pyyaml
+tqdm
+
+# Phase 1-2 (training)
+torch>=2.1
+tensorboard
+
+# Phase 3 (evaluation, install later)
+# lm-eval
+# transformers

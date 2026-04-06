@@ -1,0 +1,30 @@
+# Data (too large for git)
+data/raw/
+data/tokenized/
+data/tokenizer_corpus.txt
+data/compression_test.txt
+
+# Trained tokenizers (regenerable)
+tokenizers/
+
+# Training outputs
+checkpoints/
+runs/
+
+# Results (keep CSV/JSON, ignore large plots locally)
+# results/  # uncomment to exclude all results
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
